@@ -254,7 +254,7 @@ html_code = f"""
       <!-- Front Cover -->
       <div class="face front" onclick="openCard()">
         <img class="hero-img" src="{GIFT_IMAGE_URL}" alt="Gift" />
-        <h1>For {RECIPIENT_NAME} 🎁</h1>
+        <h1>{RECIPIENT_NAME.title()}</h1>
         <p>You have a special birthday card waiting!</p>
         <button class="front-btn">Tap to Open</button>
       </div>
