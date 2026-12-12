@@ -11,7 +11,7 @@ st.set_page_config(
 # ============================================================
 # CUSTOMIZE HERE (swap these with your Gemini assets & text)
 # ============================================================
-RECIPIENT_NAME = "Dear Sister"
+RECIPIENT_NAME = "HABOBA"
 FINAL_QUESTION = "Did you wish for a Pepperoni Hot Honey Stracciatella? 🍕"
 
 # Public placeholder assets (replace with local paths or your own URLs later)
