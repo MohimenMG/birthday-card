@@ -1,7 +1,7 @@
 [project]
-name = "test-app"
+name = "birthday-card"
 version = "0.1.0"
-description = "Add your description here"
+description = "Interactive Happy Birthday card web app"
 authors = [
     { name = "mohimen", email = "mohimenmgbr@gmail.com" }
 ]
@@ -9,9 +9,6 @@ requires-python = ">=3.12"
 dependencies = [
     "streamlit>=1.68.0",
 ]
-
-[project.scripts]
-test-app = "test_app:main"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
