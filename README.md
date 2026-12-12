@@ -9,7 +9,9 @@ An interactive, mobile-friendly Happy Birthday web app built with Streamlit.
 
 ## Run Locally
 ```powershell
-uv run streamlit run app.py
+uv venv --python 3.12
+uv pip install -r requirements.txt
+uv run --no-project streamlit run app.py
 ```
 
 ## Customize
