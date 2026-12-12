@@ -166,6 +166,10 @@ html_code = f"""
       margin: 12px 0;
       cursor: pointer;
     }}
+    .candle-row {{
+      display: flex;
+      gap: 18px;
+    }}
     .candle {{
       display: flex;
       flex-direction: column;
@@ -266,9 +270,19 @@ html_code = f"""
         <!-- Stage 1: Cake + Candle + Mic Blow -->
         <div id="stageCake" class="stage">
           <div class="cake-wrap" onclick="blowCandle()">
-            <div class="candle">
-              <div id="flame" class="flame"></div>
-              <div class="candle-body"></div>
+            <div class="candle-row">
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="candle-body"></div>
+              </div>
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="candle-body"></div>
+              </div>
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="candle-body"></div>
+              </div>
             </div>
             <div class="cake-top"></div>
             <div class="cake-body"></div>
@@ -370,7 +384,7 @@ html_code = f"""
       if (micStream) {{
         micStream.getTracks().forEach(t => t.stop());
       }}
-      document.getElementById('flame').classList.add('out');
+      document.querySelectorAll('.candle-row .flame').forEach(flame => flame.classList.add('out'));
       document.getElementById('micStatus').innerText = 'Wish made! ✨';
       burst();
 
