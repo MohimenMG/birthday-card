@@ -20,6 +20,7 @@ FINAL_QUESTION = "Did you wish for a Pepperoni Hot Honey Stracciatella? 🍕"
 # Public placeholder assets (replace with local paths or your own URLs later)
 GIFT_IMAGE_URL = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f381.svg"
 CAKE_SLICE_URL = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f370.svg"
+COVER_IMAGE_PATH = Path(__file__).with_name("assets") / "haboba-cover.png"
 PIZZA_IMAGE_PATH = Path(__file__).with_name("assets") / "pizza-slice.png"
 AUDIO_URL = "https://actions.google.com/sounds/v1/crowds/battle_crowd_celebrate_stutter.ogg"
 
@@ -37,6 +38,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+cover_image = b64encode(COVER_IMAGE_PATH.read_bytes()).decode("ascii")
 pizza_image = b64encode(PIZZA_IMAGE_PATH.read_bytes()).decode("ascii")
 
 html_code = f"""
@@ -109,9 +111,19 @@ html_code = f"""
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
     }}
     .front {{
-      background: linear-gradient(145deg, #ff6b6b, #ff8e53);
+      background:
+        linear-gradient(180deg, #291d26 0%, transparent 28%, transparent 58%, #291d26 81%),
+        url("data:image/png;base64,{cover_image}") center 34% / 100% auto no-repeat,
+        #291d26;
+      justify-content: flex-end;
       color: #fff;
       cursor: pointer;
+    }}
+    .front .hero-img {{
+      position: absolute;
+      top: 24px;
+      width: 54px;
+      height: 54px;
     }}
     .back {{
       background: rgba(255, 255, 255, 0.97);
