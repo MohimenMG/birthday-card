@@ -1,3 +1,6 @@
+from base64 import b64encode
+from pathlib import Path
+
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -17,7 +20,7 @@ FINAL_QUESTION = "Did you wish for a Pepperoni Hot Honey Stracciatella? 🍕"
 # Public placeholder assets (replace with local paths or your own URLs later)
 GIFT_IMAGE_URL = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f381.svg"
 CAKE_SLICE_URL = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f370.svg"
-PIZZA_IMAGE_URL = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f355.svg"
+PIZZA_IMAGE_PATH = Path(__file__).with_name("assets") / "pizza-slice.png"
 AUDIO_URL = "https://actions.google.com/sounds/v1/crowds/battle_crowd_celebrate_stutter.ogg"
 
 # Mic blow sensitivity (lower = easier to trigger, higher = requires louder blow)
@@ -33,6 +36,8 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+pizza_image = b64encode(PIZZA_IMAGE_PATH.read_bytes()).decode("ascii")
 
 html_code = f"""
 <!DOCTYPE html>
@@ -131,6 +136,7 @@ html_code = f"""
       object-fit: contain;
       animation: bob 2.6s ease-in-out infinite;
     }}
+    .pizza-slice {{ width: 164px; height: 140px; }}
     @keyframes bob {{
       0%, 100% {{ transform: translateY(0); }}
       50% {{ transform: translateY(-8px); }}
@@ -268,7 +274,7 @@ html_code = f"""
 
         <!-- Stage 3: Final Question -->
         <div id="stagePizza" class="stage hidden">
-          <img class="hero-img" src="{PIZZA_IMAGE_URL}" alt="Pizza" />
+          <img class="hero-img pizza-slice" src="data:image/png;base64,{pizza_image}" alt="Pepperoni pizza slice" />
           <p><strong>{FINAL_QUESTION}</strong></p>
         </div>
 
